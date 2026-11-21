@@ -308,9 +308,9 @@ def main() -> int:
                  f" — not to claim affinity. Candidates in the *intermediate* band"
                  f" are above the negative control but below the peptide and are"
                  f" described as such, not as binders.")
-    L.append(f"- **Figure 2** — per-run pose retention and zinc-gate geometry"
+    L.append(f"- **Figure 3** — per-run pose retention and zinc-gate geometry"
              f" (batch 2).\n"
-             f"  **Figure 3** — (A) start-pose engagement before/after the"
+             f"  **Figure 4** — (A) start-pose engagement before/after the"
              f" engagement rule; (B) per-replica ΔH_PB for candidates, with the"
              f" retracted pilot value annotated"
              + (" and exploratory rescue values (green squares) for replicas above"

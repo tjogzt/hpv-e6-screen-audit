@@ -1,0 +1,4 @@
+metric,k,ARI_vs_published,purity,mantel_r
+difflib (published),-,1.0,0.8,1.0
+k-mer containment (k=3),3,0.8950662230292081,0.7555555555555554,0.8521642964507704
+k-mer containment (k=5),5,0.8950662230292081,0.7555555555555555,0.686915380917096

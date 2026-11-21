@@ -1,0 +1,27 @@
+{
+  "k": 10,
+  "n_types": 45,
+  "rows": [
+    {
+      "metric": "difflib (published)",
+      "k": "-",
+      "ARI_vs_published": 1.0,
+      "purity": 0.8,
+      "mantel_r": 1.0
+    },
+    {
+      "metric": "k-mer containment (k=3)",
+      "k": 3,
+      "ARI_vs_published": 0.8950662230292081,
+      "purity": 0.7555555555555554,
+      "mantel_r": 0.8521642964507704
+    },
+    {
+      "metric": "k-mer containment (k=5)",
+      "k": 5,
+      "ARI_vs_published": 0.8950662230292081,
+      "purity": 0.7555555555555555,
+      "mantel_r": 0.686915380917096
+    }
+  ]
+}

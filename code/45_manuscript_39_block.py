@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """45_manuscript_39_block.py — 由 GaMD 汇总结果生成 §3.9 文本块。
 
+Round-2 note (2026-11-22): the main-text §3.9 is now a compressed, qualitative
+paragraph pair (panel decision: GaMD is exploratory, quantitative details moved to
+Supplementary Information). Every number printed by this script into
+`results/45_section39_numbers_<TAG>.json` remains the single source for the values
+quoted in the main text and in SI Table S3; the compressed main-text block is
+maintained by hand from those numbers. Re-run this script and re-check Table S3
+against the JSON whenever the GaMD analysis changes.
+
 所有数字都从 results/<TAG>/ 下的 CSV **现算**（与 §3.8 同一纪律：杜绝手抄）。
 负号统一为 U+2212（与稿件一致）。
 
@@ -215,7 +223,7 @@ def main() -> int:
         "molecules. Mean occupancy over the "
         f"{len(iface)} interface residues was {mdash(occ_if['CHEMBL848'])} for "
         f"CHEMBL848, {mdash(occ_if['CHEMBL1129'])} for CHEMBL1129 and "
-        f"{mdash(occ_if['LxxLL'])} for the LxxLL peptide (Figure 5B). The "
+        f"{mdash(occ_if['LxxLL'])} for the LxxLL peptide (Figure 6B). The "
         "highest-occupancy residues were "
         f"{top6('CHEMBL848')} for CHEMBL848, {top6('CHEMBL1129')} for CHEMBL1129 and "
         f"{top6('LxxLL')} for LxxLL; all of these lie within the E6AP LxxLL interface. "
@@ -224,7 +232,7 @@ def main() -> int:
         "their docked orientation.")
     lines.append("")
     lines.append(
-        "- **Figure 5** — (A) ligand RMSD from the docked pose after superposition on "
+        "- **Figure 6** — (A) ligand RMSD from the docked pose after superposition on "
         "the interface Cα atoms, for each of the three replicas per system (square-root "
         "ordinate; dashed line, 4 Å); (B) per-residue contact occupancy in the boosted "
         "ensemble (replica mean, one point per residue; purple ticks mark the "
