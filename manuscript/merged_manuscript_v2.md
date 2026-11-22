@@ -1,4 +1,4 @@
-# Auditing a single-structure virtual screen of the HPV16 E6 zinc-finger pocket: a negative verdict, control-calibrated reporting, and the lineage confound in E6 sequence analysis
+# Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: negative verdict, lineage confound
 
 Qian Sun^1,2^, Qingqing Mo^1,2^, Pingbo Chen^1,2^, Cheng Xu^1,2^, Ya Wang^1,2^, Ting Hu^1,2^, Tao Zhu^1,2,\*^
 
@@ -399,7 +399,6 @@ All artefacts listed below are consolidated, with SHA-256 checksums, licensing a
 - **Author contributions (CRediT):** **Qian Sun**: conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing — original draft. **Tao Zhu**: conceptualization, supervision, funding acquisition, project administration, writing — review & editing. **Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu**: investigation, data curation, writing — review & editing.
 - **Competing interests:** The authors declare no competing interests.
 - **Funding:** This work was supported by the National Natural Science Foundation of China (grant 82403759 to Cheng Xu; grant 82403616 to Ya Wang).
-- **Acknowledgements:** [TO COMPLETE]
 
 ## Supplementary Information
 
