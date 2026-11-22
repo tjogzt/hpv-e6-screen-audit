@@ -425,13 +425,13 @@ All artefacts listed below are consolidated, with SHA-256 checksums, licensing a
 
 ## 8. References
 
-1. de Villiers EM, Fauquet C, Broker TR, Bernard HU, zur Hausen H. Classification of papillomaviruses. *Virology*. 2004;324(1):17-27.
+1. de Villiers EM, Fauquet C, Broker TR, Bernard HU, zur Hausen H. Classification of papillomaviruses. *Virology*. 2004;324(1):17-27. doi:10.1016/j.virol.2004.03.033
 2. International Committee on Taxonomy of Viruses (ICTV). Papillomaviridae taxonomy, current MSL (Betapapillomavirus 1–6 reorganisation used for the species mapping in §2.3). https://ictv.global (accessed 2026-10-25; MSL release identifier not recorded at access time)
-3. Burk RD, Chen Z, Saller C, et al. Accuracy and concordance of human papillomavirus genome variants: the complete genomes of 406 distinct HPV types. *Virology*. 2013;445(1-2):232-240.
+3. Burk RD, Harari A, Chen Z. Human papillomavirus genome variants. *Virology*. 2013;445(1-2):232-243. doi:10.1016/j.virol.2013.07.018
 4. IARC. Biological agents. Volume 100B. *IARC Monogr Eval Carcinog Risks Hum*. 2012;100B:1-475.
 5. IARC Scientific Council, 60th session report (classification summary of HPV types; events.iarc.who.int/event/74/attachments/189/1294/GC66_5_SC_Report.pdf; accessed 2026-10-26, recorded in `results/09_iarc_risk_verification.json`).
-6. Zanier K, et al. Structural basis for hijacking of cellular LxxLL motifs by papillomavirus E6 oncoproteins. *Science*. 2013;339(6120):694-698. *(Primary citation for PDB 4GIZ.)*
-7. Martinez-Zapien D, et al. Structure of the E6/E6AP/p53 complex required for HPV-mediated degradation of p53. *Nature*. 2016;529(7587):541-545. *(Primary citation for PDB 4XR8.)*
+6. Zanier K, et al. Structural basis for hijacking of cellular LxxLL motifs by papillomavirus E6 oncoproteins. *Science*. 2013;339(6120):694-698. doi:10.1126/science.1229934 *(Primary citation for PDB 4GIZ.)*
+7. Martinez-Zapien D, et al. Structure of the E6/E6AP/p53 complex required for HPV-mediated degradation of p53. *Nature*. 2016;529(7587):541-545. doi:10.1038/nature16481 *(Primary citation for PDB 4XR8.)*
 8. Miao Y, Feher VA, McCammon JA. Gaussian accelerated molecular dynamics: unconstrained enhanced sampling and free energy calculation. *J Chem Theory Comput*. 2015;11(8):3584-3595. doi:10.1021/acs.jctc.5b00436
 9. Miller BR 3rd, McGee TD Jr, Swails JM, Homeyer N, Gohlke H, Roitberg AE. MMPBSA.py: an efficient program for end-state free energy calculations. *J Chem Theory Comput*. 2012;8(9):3314-3321. doi:10.1021/ct300418h
 10. Trott O, Olson AJ. AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading. *J Comput Chem*. 2010;31(2):455-461. doi:10.1002/jcc.21334
@@ -440,15 +440,15 @@ All artefacts listed below are consolidated, with SHA-256 checksums, licensing a
 13. Huibregtse JM, Scheffner M, Howley PM. A cellular protein mediates association of p53 with the E6 oncoprotein of human papillomavirus types 16 or 18. *EMBO J*. 1991;10(13):4129-4135.
 14. Scheffner M, Werness BA, Huibregtse JM, Levine AJ, Howley PM. The E6 oncoprotein encoded by human papillomavirus types 16 and 18 promotes the degradation of p53. *Cell*. 1990;63(6):1129-1136. doi:10.1016/0092-8674(90)90409-8
 15. Moody CA, Laimins LA. Human papillomavirus oncoproteins: pathways to transformation. *Nat Rev Cancer*. 2010;10(8):550-560. doi:10.1038/nrc2886
-16. Vande Pol SB, Klingelhutz AJ. Papillomavirus E6 oncoproteins. *Virology*. 2013;445(1-2):115-137. doi:10.1016/j.virol.2013.04.027
-17. Beerheide W, Bernard HU, Tan YJ, Ganesan A, Rice WG, Ting AE. Potential drugs against cervical cancer: zinc finger-ejecting compounds specifically affecting the HPV oncoprotein E6. *Oncogene*. 1999;18(27):3937-3943. doi:10.1038/sj.onc.1202777
+16. Vande Pol SB, Klingelhutz AJ. Papillomavirus E6 oncoproteins. *Virology*. 2013;445(1-2):115-137. doi:10.1016/j.virol.2013.04.026
+17. Beerheide W, Bernard HU, Tan YJ, Ganesan A, Rice WG, Ting AE. Potential drugs against cervical cancer: zinc-ejecting inhibitors of the human papillomavirus type 16 E6 oncoprotein. *J Natl Cancer Inst*. 1999;91(14):1211-1220. doi:10.1093/jnci/91.14.1211
 18. Cherry JJ, Rietz A, Malinkevich A, Liu Y, Xie M, Bartolowits M, Davisson VJ, Baleja JD, Androphy EJ. Structure based identification and characterization of flavonoids that disrupt human papillomavirus-16 E6 function. *PLoS One*. 2013;8(12):e84506. doi:10.1371/journal.pone.0084506
 19. Kim S, Zhang B-T. Human papillomavirus risk type classification from protein sequences using support vector machines. In: *Applications of Evolutionary Computing — EvoWorkshops 2006 (EvoBIO)*, LNCS 3907. Springer; 2006:57-66. doi:10.1007/11732242_6
-20. Kim S, Kim J, Zhang B-T. Ensembled support vector machines for human papillomavirus risk type prediction from protein secondary structures. *Comput Biol Med*. 2009;39(2):187-193. doi:10.1016/j.compbiomed.2008.12.006
+20. Kim S, Kim J, Zhang B-T. Ensembled support vector machines for human papillomavirus risk type prediction from protein secondary structures. *Comput Biol Med*. 2009;39(2):187-193. doi:10.1016/j.compbiomed.2008.12.005
 21. Xu X, Kong R, Liu X, He P, Dai Q. Prediction of high-risk types of human papillomaviruses using reduced amino acid modes. *Comput Math Methods Med*. 2020;2020:5325304. doi:10.1155/2020/5325304
-22. Peters MB, Yang Y, Wang B, Füsti-Molnár L, Weaver MN, Merz KM Jr. Structural survey of zinc-containing proteins and development of the zinc AMBER force field (ZAFF). *J Chem Theory Comput*. 2010;6(9):2935-2947. doi:10.1021/ct1002917
+22. Peters MB, Yang Y, Wang B, Füsti-Molnár L, Weaver MN, Merz KM Jr. Structural survey of zinc-containing proteins and development of the zinc AMBER force field (ZAFF). *J Chem Theory Comput*. 2010;6(9):2935-2947. doi:10.1021/ct1002626
 23. Li P, Roberts BC, Chakravorty DK, Merz KM Jr. Rational design of particle mesh Ewald compatible Lennard-Jones parameters for +2 metal cations in explicit solvent. *J Chem Theory Comput*. 2013;9(6):2733-2748. doi:10.1021/ct400146w
-24. Cole ST, Danos O. Nucleotide sequence and comparative analysis of the human papillomavirus type 16 genome. *J Mol Biol*. 1987;193(4):599-608. doi:10.1016/0022-2836(87)90343-9
+24. Cole ST, Danos O. Nucleotide sequence and comparative analysis of the human papillomavirus type 16 genome. *J Mol Biol*. 1987;193(4):599-608. doi:10.1016/0022-2836(87)90343-3
 25. Gaulton A, Hersey A, Nowotka M, et al. The ChEMBL database in 2017. *Nucleic Acids Res*. 2017;45(D1):D945-D954. doi:10.1093/nar/gkw1074
 26. Tian C, Kasavajhala K, Belfon KAA, et al. ff19SB: amino-acid-specific protein backbone parameters trained against quantum mechanics energy surfaces in solution. *J Chem Theory Comput*. 2020;16(1):528-552. doi:10.1021/acs.jctc.9b00591
 27. O'Boyle NM, Banck M, James CA, Morley C, Vandermeersch T, Hutchison GR. Open Babel: an open chemical toolbox. *J Cheminform*. 2011;3:33. doi:10.1186/1758-2946-3-33
