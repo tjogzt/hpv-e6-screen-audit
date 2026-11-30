@@ -47,5 +47,5 @@ turn z, 40
 zoom pep or lig or zn2, -4
 set ray_trace_mode, 1
 set antialias, 2
-ray 1470, 1180
+ray 2400, 880
 png /tmp/toc_pymol.png, dpi=300
