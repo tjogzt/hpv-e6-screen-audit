@@ -58,21 +58,21 @@ d.text((cx + w14 + 12, y + n_size - 38), "stable", fill=WHITE, font=font(36, Tru
 y += n_size + 10
 
 # gate bar: 3 replicas, all below the 0.499 line
-gw, gh = 240, 84
+gw, gh = 252, 150
 gx, gy = cx, y
-d.text((gx, gy - 2), "0 of 3 replicas", fill=WHITE, font=font(18, True))
-gy += 28
+d.text((gx, gy - 2), "0 of 3 replicas", fill=WHITE, font=font(20, True))
+gy += 30
 d.line([gx, gy + gh + 4, gx + gw, gy + gh + 4], fill=WHITE, width=2)
 frac = 0.499
 gate_y = gy + gh - int(gh * frac)
 d.line([gx, gate_y, gx + gw, gate_y], fill="#FF5252", width=2)
-d.text((gx + gw - 92, gate_y - 26), "gate 0.499", fill="#FF8A80", font=font(17))
+d.text((gx + gw - 104, gate_y - 30), "gate 0.499", fill="#FF8A80", font=font(19))
 n = 3
-bar_w = 46
+bar_w = 50
 gap = (gw - n * bar_w) // (n + 1)
 for i in range(n):
     bx = gx + gap + i * (bar_w + gap)
-    d.rectangle([bx, gy + gh - 6, bx + bar_w, gy + gh], fill="#3F51B5", outline=WHITE, width=2)
+    d.rectangle([bx, gy + gh - 12, bx + bar_w, gy + gh], fill="#3F51B5", outline=WHITE, width=2)
 y = gy + gh + 14
 
 # context footnotes (assert fit, then draw)

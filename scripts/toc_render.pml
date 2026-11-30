@@ -1,4 +1,5 @@
 # PyMOL render for JCIM TOC (left panel): E6 zinc-finger pocket + LxxLL peptide + a docked pose
+# Camera: orient -> turn y45/z40 (peptide diagonal, fills panel) -> zoom -4 (pocket close-up)
 # Usage: pymol -cq scripts/toc_render.pml
 reinitialize
 load templates/rec_clean.pdb, rec
@@ -32,14 +33,18 @@ set sphere_transparency, 0.0, zn1 or zn2
 show cartoon, pep
 color 0x2E9E5B, pep
 
-# docked ligand pose: purple sticks
+# docked ligand pose: purple ball-and-stick
 show sticks, lig
+show spheres, lig
 color 0x6A2E9E, lig
-set stick_radius, 0.16, lig
+set stick_radius, 0.14, lig
+set sphere_scale, 0.28, lig
 
-# frame: pocket + peptide + C-terminal zinc finger; let N-terminal zinc show in back
-zoom pep or lig or zn2, 9
-orient
+# frame: diagonal view of pocket + peptide + C-terminal zinc finger
+orient pep or lig or zn2
+turn y, 45
+turn z, 40
+zoom pep or lig or zn2, -4
 set ray_trace_mode, 1
 set antialias, 2
 ray 1470, 1180
