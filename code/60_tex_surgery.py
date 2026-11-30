@@ -23,7 +23,7 @@ def rep(old, new, tag, count=1):
     tex = tex.replace(old, new)
 
 TITLE = ("\\begin{center}\n"
-         "{\\LARGE\\bfseries Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: "
+         "{\\LARGE\\bfseries Auditing an HPV16 E6 zinc-finger-pocket virtual screen: "
          "negative verdict, lineage confound\\par}\n"
          "\\vspace{8pt}\n"
          "{\\large Qian Sun\\textsuperscript{1,2}, Qingqing Mo\\textsuperscript{1,2}, Pingbo "

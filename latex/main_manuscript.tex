@@ -82,7 +82,7 @@
 \begin{document}
 
 \begin{center}
-{\LARGE\bfseries Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: negative verdict, lineage confound\par}
+{\LARGE\bfseries Auditing an HPV16 E6 zinc-finger-pocket virtual screen: negative verdict, lineage confound\par}
 \vspace{8pt}
 {\large Qian Sun\textsuperscript{1,2}, Qingqing Mo\textsuperscript{1,2}, Pingbo Chen\textsuperscript{1,2}, Cheng Xu\textsuperscript{1,2}, Ya Wang\textsuperscript{1,2}, Ting Hu\textsuperscript{1,2}, Tao Zhu\textsuperscript{1,2,*}\par}
 \vspace{6pt}
@@ -96,32 +96,28 @@
 
 \begin{abstract}
 
-No small-molecule HPV16 E6 inhibitor has reached the clinic, screens
-concentrate on one 4GIZ-derived construct, and E6 sequence classifiers
-report ≥96\% accuracy although risk labels are type-level and E6 is
-phylogenetically structured, so lineage separation can masquerade as
-risk prediction. We audited 878 E6 records (524 retained, 45 types) and
-tested twelve physicochemical descriptors at sequence and type units
-under grouped cross-validation. We rebuilt an archived docking-to-MD
-screen of 14 ChEMBL ligands in the E6AP-interface pocket: three 20 ns
-replicas per complex with DMSO and LxxLL controls (48 runs) under a
-dual-zinc gate, MM-PBSA re-scoring of gate-passing complexes, and a GaMD
-check (9 × 100 ns). The dual-zinc scaffold is invariant in all 45 type
-consensus sequences (27/\allowbreak 524 records lack two units; no type affected).
-Ten of twelve descriptors differ across clusters at the type level
-(largest \(\varepsilon^2\) = 0.85), yet type-grouped discrimination
-falls to AUC 0.484--1.000 from 0.958--1.000: the descriptors encode
-lineage within-type. The screen is negative: an initial 42-run batch
-failed its zinc audit and was withdrawn; in the corrected batch 0/\allowbreak 14
-candidates are stable under the pre-specified gate, and of the three
-reaching the positive-control retention range only one shows internally
-consistent exploratory energetics; the GaMD check recovered no docked
-pose (evidence grade: qualitative). The contribution is methodological:
-an audit chain that caught six defects invisible to the archived
-pipeline, controls that exposed an over-strict gate, and a quantified
-lineage confound. E6 classifiers on type-level labels are
-lineage-signature models; single-structure E6 screens need
-pre-registered structural-validity gates.
+No small-molecule HPV16 E6 inhibitor has reached the clinic, virtual
+screens concentrate on one 4GIZ-derived construct, and E6 sequence
+classifiers report ≥96\% accuracy although risk labels are type-level
+and E6 is phylogenetically structured, so lineage separation can
+masquerade as risk prediction. We audited 878 E6 records (524 retained,
+45 types) and rebuilt an archived docking-to-MD screen of 14 ChEMBL
+ligands in the E6AP-interface pocket: three 20 ns replicas per complex
+with DMSO and LxxLL controls (48 runs) under a dual-zinc gate, MM-PBSA
+re-scoring of gate-passing complexes, and a GaMD check (9 × 100 ns). Ten
+of twelve physicochemical descriptors differ across clusters at the type
+level (largest \(\varepsilon^2\) = 0.85), yet type-grouped
+discrimination falls to AUC 0.484--1.000 from 0.958--1.000 --- the
+descriptors encode lineage; the screen is negative, with 0/\allowbreak 14 candidates
+stable under the pre-specified gate, of the three reaching the
+positive-control retention range only one showing internally consistent
+exploratory energetics, and no docked pose recovered by GaMD (evidence
+grade: qualitative). The contribution is methodological: an audit chain
+that caught six defects invisible to the archived pipeline, controls
+that exposed an over-strict gate, and a quantified lineage confound ---
+E6 classifiers on type-level labels are lineage-signature models, and
+single-structure E6 screens need pre-registered structural-validity
+gates.
 
 \textbf{Keywords:} HPV E6; physicochemical features; lineage signature;
 evolutionary conservation; dual zinc finger; data leakage; confounded
@@ -2328,6 +2324,12 @@ VAL53/\allowbreak LEU50/\allowbreak CYS51/\allowbreak LEU67/\allowbreak TYR70/\a
 ARG131/\allowbreak LEU50/\allowbreak CYS51/\allowbreak LEU67/\allowbreak GLN107/\allowbreak TYR70 (0.64--0.83, CHEMBL1129),
 TYR32/\allowbreak LEU50/\allowbreak CYS51/\allowbreak ARG131/\allowbreak TYR70/\allowbreak VAL53 (1.00, LxxLL) --- all within the
 E6AP LxxLL interface.
+
+\textbf{Supporting Information.} Table S1 (cluster-level Kruskal--Wallis
+statistics for all twelve physicochemical features at both units of
+analysis), Table S2 (retention-threshold sensitivity of the corrected
+screen), and Table S3 (GaMD per-replica details and reweighting
+diagnostics) are provided as a single file (HPV\_E6\_SI.pdf).
 
 \subsection{8. References}\label{references}
 
