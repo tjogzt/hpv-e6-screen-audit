@@ -38,7 +38,7 @@ color 0x6A2E9E, lig
 set stick_radius, 0.16, lig
 
 # frame: pocket + peptide + C-terminal zinc finger; let N-terminal zinc show in back
-zoom pep or lig or zn2, 16
+zoom pep or lig or zn2, 9
 orient
 set ray_trace_mode, 1
 set antialias, 2
