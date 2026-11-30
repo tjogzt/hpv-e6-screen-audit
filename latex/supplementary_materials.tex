@@ -1,0 +1,167 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\input{preamble.tex}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\captionsetup[table]{labelformat=empty}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Supplementary Information -\/-\/- Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: negative verdict, lineage confound},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Supplementary Information -\/-\/- Auditing a virtual screen of
+the HPV16 E6 zinc-finger pocket: negative verdict, lineage confound}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\subsection{Supplementary Information}\label{supplementary-information}
+
+\textbf{Table S1 --- Cluster-level Kruskal-Wallis tests at both units of
+analysis (full twelve-feature table;
+\texttt{\seqsplit{code/08\_clade\_signature\_descriptive.py}},
+\texttt{\seqsplit{results/08\_feature\_kruskal.csv}},
+\texttt{\seqsplit{results/08\_feature\_kruskal\_typelevel.csv}}).}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}p{1.80cm}p{2.40cm}p{2.40cm}p{2.40cm}p{2.40cm}p{2.40cm}p{2.40cm}@{}}
+\toprule
+Feature
+ & H (seq, n = 524)
+ & \(\varepsilon^2\) (seq)
+ & q (seq)
+ & H (type, n = 45)
+ & \(\varepsilon^2\) (type)
+ & q (type)
+ \\
+\midrule
+\bottomrule
+isoelectric\_point & 164.8 & 0.303 & 2.3 × 10\(^{-30}\) & 38.9 &
+\textbf{0.854} & 8.3 × 10\(^{-5}\) \\
+positive\_charged & 206.8 & 0.385 & 7.3 × 10\(^{-39}\) & 38.2 & 0.836 &
+8.3 × 10\(^{-5}\) \\
+net\_charge & 160.8 & 0.295 & 1.2 × 10\(^{-29}\) & 37.6 & 0.816 & 8.3 ×
+10\(^{-5}\) \\
+hydrophobicity & 220.2 & 0.411 & 2.3 × 10\(^{-41}\) & 36.0 & 0.770 & 1.2
+× 10\(^{-4}\) \\
+negative\_charged & 178.2 & 0.329 & 4.9 × 10\(^{-33}\) & 34.9 & 0.740 &
+1.5 × 10\(^{-4}\) \\
+length & 139.3 & 0.253 & 2.5 × 10\(^{-25}\) & 28.3 & 0.551 & 1.7 ×
+10\(^{-3}\) \\
+turn\_propensity & 112.8 & 0.202 & 5.9 × 10\(^{-20}\) & 24.7 & 0.448 &
+5.7 × 10\(^{-3}\) \\
+molecular\_weight & 108.2 & 0.193 & 4.1 × 10\(^{-19}\) & 23.8 & 0.422 &
+7.0 × 10\(^{-3}\) \\
+sheet\_propensity & 108.7 & 0.194 & 3.6 × 10\(^{-19}\) & 20.4 & 0.325 &
+2.1 × 10\(^{-2}\) \\
+helix\_propensity & 149.4 & 0.273 & 2.4 × 10\(^{-27}\) & 17.6 & 0.245 &
+4.9 × 10\(^{-2}\) \\
+instability\_index & 103.9 & 0.185 & 2.8 × 10\(^{-18}\) & 15.0 & 0.172 &
+0.099 (n.s.) \\
+aromaticity & 57.0 & 0.093 & 5.0 × 10\(^{-9}\) & 11.8 & 0.079 & 0.226
+(n.s.) \\
+\end{tabular}
+\end{table}
+
+
+
+\textbf{Table S2 --- Retention-threshold sensitivity of the corrected
+screen (\texttt{\seqsplit{code/52\_threshold\_sensitivity.py}},
+\texttt{\seqsplit{results/52\_threshold\_sensitivity.csv}}).} Hard-gate verdicts
+per candidate at retention thresholds \{250, 400, 500, 600, 750\} of
+1001 frames, zinc gate fixed (pass rate ≥ 0.95). At the pre-specified
+500-frame threshold: 12/\allowbreak 14 UNSTABLE, 2/\allowbreak 14 MARGINAL, 0/\allowbreak 14 STABLE. Seven
+of fourteen candidates change verdict across the scan (all
+UNSTABLE↔MARGINAL except CHEMBL848, STABLE only at 250 frames); no
+candidate is STABLE at 500 frames or above. The archived
+\texttt{\seqsplit{ctrl\_tier}} column is reproduced in 47/\allowbreak 48 runs (single rounding
+boundary, §3.8).
+
+\textbf{Table S3 --- GaMD per-replica details
+(\texttt{\seqsplit{results/gamd\_v2/}}, \texttt{\seqsplit{code/42\_gamd\_analyse.py}},
+\texttt{\seqsplit{code/43\_gamd\_reweight.py}}).} Protocol per replica: 0.2 ns
+conventional preparation + 2 ns conventional MD + 0.4 ns boost
+preparation + 2 ns boost equilibration + 100 ns production (dual boost,
+igamd = 3, σ\(_{0}\) = 0.25 kcal/mol for potential and dihedral;
+C-rescale NPT, 300 K; \texttt{\seqsplit{nstcalcenergy\ =\ 1}}). Reweighting
+diagnostics (all nine replicas fail the pre-specified criteria):
+\(\beta\cdot\sigma_{\Delta V}\) 1.11--1.29 (ceiling 1.5); Kish effective
+sample size 0.15--3.7\% of frames (floor 15\%);
+cumulant-vs-exponential-average disagreement above 1 kcal/mol in 3/\allowbreak 9 (up
+to 1.40). Interface-superposed ligand RMSD (Cα of the 24 E6AP
+LxxLL-interface residues; interface-region Cα RMSD in the global frame
+8.1--18.6 Å): in the replicas that stayed at the interface (2/\allowbreak 3
+CHEMBL848, 2/\allowbreak 3 CHEMBL1129, 1/\allowbreak 3 LxxLL), means 6.01--6.07 Å (CHEMBL848),
+9.23--11.58 Å (CHEMBL1129), 8.88 Å (LxxLL); the remaining replicas left
+the interface frame (mean RMSD 52.2--75.5 Å) but, with one exception,
+stayed in contact with the protein surface. Three-state decomposition
+(pose retained ≤ 4 Å / displaced but in contact / fully detached, \% of
+production frames per replica): CHEMBL848 (8/\allowbreak 8/\allowbreak 1)/(92/\allowbreak 92/\allowbreak 77)/(0/\allowbreak 0/\allowbreak 21),
+CHEMBL1129 (0/\allowbreak 0/\allowbreak 0)/(100/\allowbreak 99/\allowbreak 100)/(0/\allowbreak 1/\allowbreak 0), LxxLL
+(25/\allowbreak 0/\allowbreak 0)/(75/\allowbreak 100/\allowbreak 100)/(0/\allowbreak 0/\allowbreak 0); sustained dissociation into solvent only
+in CHEMBL848 replica 3 (21\% of frames), all other replicas ≤1\%.
+Interface occupancy (aggregation convention of §3.9): per-replica means
+CHEMBL848 0.394/\allowbreak 0.402/\allowbreak 0.100, CHEMBL1129 0.428/\allowbreak 0.247/\allowbreak 0.368, LxxLL
+0.829/\allowbreak 0.823/\allowbreak 0.814; highest-occupancy residues
+VAL53/\allowbreak LEU50/\allowbreak CYS51/\allowbreak LEU67/\allowbreak TYR70/\allowbreak VAL62 (0.69--0.71, CHEMBL848),
+ARG131/\allowbreak LEU50/\allowbreak CYS51/\allowbreak LEU67/\allowbreak GLN107/\allowbreak TYR70 (0.64--0.83, CHEMBL1129),
+TYR32/\allowbreak LEU50/\allowbreak CYS51/\allowbreak ARG131/\allowbreak TYR70/\allowbreak VAL53 (1.00, LxxLL) --- all within the
+E6AP LxxLL interface.
+
+\end{document}

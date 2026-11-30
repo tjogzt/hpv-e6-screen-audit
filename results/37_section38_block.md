@@ -10,7 +10,7 @@
 - **The hard gate and the controls disagree, and the controls win the argument.** For CHEMBL848 all three replicas stay above the positive-control floor yet none reaches 500/1001 frames, so the hard rule reports it as UNSTABLE with no ΔH — while the positive control itself fails the same rule in 1 of 3 replicas. On the control-calibrated reading, CHEMBL848 is the best-retained small molecule in the set. Its ΔH_PB was therefore missing under the original protocol (MM-PBSA was run only on hard-QC-passing replicas); we recovered it offline below, without re-simulation.
 - Result: **3 LxxLL-like, 4 intermediate, 7 DMSO-like** of 14 candidates (control-calibrated); under the hard rule 0 STABLE / 2 MARGINAL / 12 UNSTABLE, and only 2 candidates yield ΔH_PB under that gate (a further 7 are scored by offline rescue below).
 
-| Ligand | Vina (kcal/mol) | Replicas ≥ positive-control line | Retained fraction (median) | Per replica | ΔH_PB mean ± SD (kcal/mol) | Control-calibrated tier | Hard verdict |
+| Ligand | Vina (kcal/mol) | Replicas ≥ positive-control line | Retained fraction (median) | Per replica | ΔH_PB per gate-passing replica (kcal/mol) | Control-calibrated tier | Hard verdict |
 |---|---|---:|---:|---|---|---|---|
 | CHEMBL848 | −6.70 | 3/3 | 0.363 | 0.363 / 0.381 / 0.303 | NA (rescued: −18.39 ± 2.15) | LxxLL-like | UNSTABLE |
 | CHEMBL235668 | −5.81 | 2/3 | 0.347 | 0.166 / 0.559 / 0.347 | **4.34** | LxxLL-like | MARGINAL |
@@ -48,5 +48,5 @@
   - CHEMBL1129: 2 replicas, ΔH_PB = −8.80 ± 0.63 kcal/mol (−9.24 / −8.36) — *consistent* (SD ≤ 25% of the mean).
   - CHEMBL235668: 2 replicas give ΔH_PB of opposite sign (4.34 / −5.18) — *sign-inconsistent*; no mean is offered.
 - **Reading.** The screen is negative at the tier level: on the corrected receptor only 3 of 14 candidates reach the positive-control range of pose retention, and under the pre-registered gate none is stable in 3/3 replicas. Reaching the positive-control range is not the same as binding, and the exploratory rescue values do not overturn that verdict: they are exploratory, they change no tier and no hard verdict, and they serve only to nominate what to test next — CHEMBL848, CHEMBL1129 — not to claim affinity. Candidates in the *intermediate* band are above the negative control but below the peptide and are described as such, not as binders.
-- **Figure 2** — per-run pose retention and zinc-gate geometry (batch 2).
-  **Figure 3** — (A) start-pose engagement before/after the engagement rule; (B) per-replica ΔH_PB for candidates, with the retracted pilot value annotated and exploratory rescue values (green squares) for replicas above the positive-control floor that the hard gate excluded; (C) the two controls on their own y-scale (the peptide sits at ≈−115 kcal/mol, which would otherwise flatten panel B).
+- **Figure 3** — per-run pose retention and zinc-gate geometry (batch 2).
+  **Figure 4** — (A) start-pose engagement before/after the engagement rule; (B) per-replica ΔH_PB for candidates, with the retracted pilot value annotated and exploratory rescue values (green squares) for replicas above the positive-control floor that the hard gate excluded; (C) the two controls on their own y-scale (the peptide sits at ≈−115 kcal/mol, which would otherwise flatten panel B).

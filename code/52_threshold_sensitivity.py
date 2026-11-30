@@ -115,7 +115,7 @@ def main():
         f"replicas) is robust to the retention-threshold choice within this range; the 500-frame rule is "
         f"retained as the pre-specified gate. The control-calibrated tiers are threshold-independent by "
         f"construction and reproduce the archived `ctrl_tier` column in 47/48 runs, the single exception "
-        f"being a rounding boundary (LxxLL peptide rep1, kept fraction 0.214785, archived as LxxLL-like "
+        f"being a rounding boundary (LxxLL peptide rep1, retained fraction 0.214785, archived as LxxLL-like "
         f"and published as 0.215).",
         "",
     ]

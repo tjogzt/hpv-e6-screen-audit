@@ -1,6 +1,6 @@
 # Revision numbers (auto-generated — do not hand-edit)
 
-Generated: 2026-11-04T10:33:11
+Generated: 2026-11-22T23:25:46
 
 ## R4 — Kruskal-Wallis at two units of analysis
 - sequence level: 12/12 FDR-significant; top = hydrophobicity (eps2 = 0.411)

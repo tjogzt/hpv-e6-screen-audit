@@ -160,7 +160,7 @@ def main() -> int:
              + (f" (a further {len({r['ligand'] for r in resc_rows if r['ligand'] not in (POS, NEG)})} "
                 f"are scored by offline rescue below)" if resc_rows else "") + ".\n")
     hdr = ("| Ligand | Vina (kcal/mol) | Replicas ≥ positive-control line | "
-           "Retained fraction (median) | Per replica | ΔH_PB mean ± SD (kcal/mol) | "
+           "Retained fraction (median) | Per replica | ΔH_PB per gate-passing replica (kcal/mol) | "
            "Control-calibrated tier | Hard verdict |")
     L.append(hdr)
     L.append("|---|---|---:|---:|---|---|---|---|")
