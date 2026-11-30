@@ -1,26 +1,7 @@
-# OS / editor noise
-.DS_Store
-Thumbs.db
-*.swp
-*~
-
-# Python
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# R
-.Rhistory
-.RData
-.Rproj.user/
-
-# Local scratch (never archive large regenerated artefacts)
-*.xtc
-*.trr
-*.cpt
-*.tpr
-*.edr
-*.log.tmp
-
-# never commit archive zips or git internals into the manifest
-*.zip
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/main_raw.tex
+latex/supplementary_raw.tex
+manuscript_latex.md
+latex/si_source.md
