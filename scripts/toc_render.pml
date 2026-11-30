@@ -40,11 +40,9 @@ color 0x6A2E9E, lig
 set stick_radius, 0.14, lig
 set sphere_scale, 0.28, lig
 
-# frame: diagonal view of pocket + peptide + C-terminal zinc finger
+# frame: long axis horizontal (pure orient view), pocket close-up
 orient pep or lig or zn2
-turn y, 45
-turn z, 40
-zoom pep or lig or zn2, -8
+zoom pep or lig or zn2, -18
 set ray_trace_mode, 1
 set antialias, 2
 ray 2400, 880
