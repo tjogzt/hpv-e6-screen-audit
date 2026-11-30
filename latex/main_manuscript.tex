@@ -79,69 +79,18 @@
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
-\title{Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: negative verdict, lineage confound}
-\author{Qian Sun\textsuperscript{1,2}, Qingqing Mo\textsuperscript{1,2}, Pingbo Chen\textsuperscript{1,2}, Cheng Xu\textsuperscript{1,2}, Ya Wang\textsuperscript{1,2}, Ting Hu\textsuperscript{1,2}, Tao Zhu\textsuperscript{1,2,*}\\
-\textsuperscript{1}Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China\\
-\textsuperscript{2}Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China\\
-* Corresponding author: Tao Zhu (zhutao@tjh.tjmu.edu.cn); ORCID 0009-0001-0779-2245. First author: Qian Sun (ORCID 0000-0002-9313-8986).}
-\date{}
-
 \begin{document}
 
-\maketitle
-
-\textbf{Table 1 --- Defect ledger.} Every defect found in the archived
-pipeline is listed, including those not yet fixed; the audit chain that
-produced this table is described in §2 and §3.
-
-\begin{table}[h!]
-\centering
-\small
-\begin{tabular}{@{}p{3.24cm}p{3.24cm}p{3.24cm}p{3.24cm}p{3.24cm}@{}}
-\toprule
-\#
- & Defect
- & Detected by
- & Consequence
- & Status
- \\
-\midrule
-\bottomrule
-1 & MD started from the docking \textbf{input}, not a Vina pose
-(centroid offset 63.3--77.6 Å) & start-pose audit (§2.6) & all archived
-energies invalid & \textbf{fixed} --- Vina poses used \\
-2 & Poses carried no hydrogens → GAFF2 typed aromatic C as
-\texttt{\seqsplit{c1}}/\texttt{\seqsplit{c2}} & valence check + seeded A/B (§3.6b) &
-\(\Delta H_{\mathrm{PB}}\) −14.58 ± 0.63 for CHEMBL46917
-\textbf{retracted} & \textbf{fixed} --- \texttt{\seqsplit{obabel\ -p\ 7.4}}; 14/\allowbreak 14
-ligands verified neutral \\
-3 & 3/\allowbreak 14 best-scoring poses never entered the receptor (9.16--10.05 Å) &
-engagement audit (§2.6) & those runs could not test binding &
-\textbf{fixed} --- uniform ≤3.6 Å rule, MODEL 2 substituted \\
-4 & Dual-Zn gate cut-off written in Å, applied to nm distances (28 Å not
-2.8 Å) & post-hoc unit check (§2.5, §3.7) & gate inert; first-batch Zn
-pass rates withdrawn & \textbf{fixed} --- cut-off now 0.28 nm; batch 2
-re-run complete (48/\allowbreak 48 runs) \\
-5 & Non-bonded Li/Merz Zn\(^{2+}\) + neutral CYS (ZAFF not recoverable)
-& Zn--4S diagnostic (§3.7) & zinc-finger not coordinated: 0.997 nm vs
-0.226--0.236 nm & \textbf{fixed} --- bonded ZAFF + CYM adopted after
-same-seed A/B/C test (§2.5b): 0.2388 nm \\
-6 & Positive (E6AP LxxLL) and negative (DMSO) controls not run under the
-current protocol & §2.8, §3.8 & verdicts uncalibrated &
-\textbf{resolved} --- both ran in batch 2 and separate cleanly (DMSO
-≤0.005, LxxLL ≥0.215 retained fraction; LxxLL \(\Delta H_{\mathrm{PB}}\)
-−115.38 ± 0.53 kcal/mol); the controls also exposed a mis-calibration of
-the pre-specified 500-frame gate (§3.8) \\
-7 & Template carries engineered mutations (F47R +
-C80S/C97S/C111S/C140S); 3 lie in the p53 interface & coordinate check
-against SEQADV (§2.5c) & not a pipeline bug but a template-provenance
-caveat: p53-interface inference is not wild-type & \textbf{declared} ---
-§2.5c, §5; F47R absent from 4XR8 (alternative template, which however
-retains the 4C/4S set) \\
-\end{tabular}
-\end{table}
-
-
+\begin{center}
+{\LARGE\bfseries Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: negative verdict, lineage confound\par}
+\vspace{8pt}
+{\large Qian Sun\textsuperscript{1,2}, Qingqing Mo\textsuperscript{1,2}, Pingbo Chen\textsuperscript{1,2}, Cheng Xu\textsuperscript{1,2}, Ya Wang\textsuperscript{1,2}, Ting Hu\textsuperscript{1,2}, Tao Zhu\textsuperscript{1,2,*}\par}
+\vspace{6pt}
+{\small \textsuperscript{1}Department of Obstetrics and Gynecology, National Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China\par
+\textsuperscript{2}Key Laboratory of Cancer Invasion and Metastasis (Ministry of Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan, China\par}
+\vspace{4pt}
+{\small *Corresponding author: Tao Zhu (zhutao@tjh.tjmu.edu.cn); ORCID 0009-0001-0779-2245. First author: Qian Sun (ORCID 0000-0002-9313-8986).\par}
+\end{center}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -260,6 +209,59 @@ descriptors of E6 encode lineage identity and that risk labels are
 untestable at this level --- is a secondary, independent cautionary
 finding that motivates the validity premise; we do not claim that
 binding is lineage-stratified.
+
+\textbf{Table 1 --- Defect ledger.} Every defect found in the archived
+pipeline is listed, including those not yet fixed; the audit chain that
+produced this table is described in §2 and §3.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{0.80cm}p{5.00cm}p{3.00cm}p{4.40cm}p{3.00cm}@{}}
+\toprule
+\#
+ & Defect
+ & Detected by
+ & Consequence
+ & Status
+ \\
+\midrule
+\bottomrule
+1 & MD started from the docking \textbf{input}, not a Vina pose
+(centroid offset 63.3--77.6 Å) & start-pose audit (§2.6) & all archived
+energies invalid & \textbf{fixed} --- Vina poses used \\
+2 & Poses carried no hydrogens → GAFF2 typed aromatic C as
+\texttt{\seqsplit{c1}}/\texttt{\seqsplit{c2}} & valence check + seeded A/B (§3.6b) &
+\(\Delta H_{\mathrm{PB}}\) −14.58 ± 0.63 for CHEMBL46917
+\textbf{retracted} & \textbf{fixed} --- \texttt{\seqsplit{obabel\ -p\ 7.4}}; 14/\allowbreak 14
+ligands verified neutral \\
+3 & 3/\allowbreak 14 best-scoring poses never entered the receptor (9.16--10.05 Å) &
+engagement audit (§2.6) & those runs could not test binding &
+\textbf{fixed} --- uniform ≤3.6 Å rule, MODEL 2 substituted \\
+4 & Dual-Zn gate cut-off written in Å, applied to nm distances (28 Å not
+2.8 Å) & post-hoc unit check (§2.5, §3.7) & gate inert; first-batch Zn
+pass rates withdrawn & \textbf{fixed} --- cut-off now 0.28 nm; batch 2
+re-run complete (48/\allowbreak 48 runs) \\
+5 & Non-bonded Li/Merz Zn\(^{2+}\) + neutral CYS (ZAFF not recoverable)
+& Zn--4S diagnostic (§3.7) & zinc-finger not coordinated: 0.997 nm vs
+0.226--0.236 nm & \textbf{fixed} --- bonded ZAFF + CYM adopted after
+same-seed A/B/C test (§2.5b): 0.2388 nm \\
+6 & Positive (E6AP LxxLL) and negative (DMSO) controls not run under the
+current protocol & §2.8, §3.8 & verdicts uncalibrated &
+\textbf{resolved} --- both ran in batch 2 and separate cleanly (DMSO
+≤0.005, LxxLL ≥0.215 retained fraction; LxxLL \(\Delta H_{\mathrm{PB}}\)
+−115.38 ± 0.53 kcal/mol); the controls also exposed a mis-calibration of
+the pre-specified 500-frame gate (§3.8) \\
+7 & Template carries engineered mutations (F47R +
+C80S/C97S/C111S/C140S); 3 lie in the p53 interface & coordinate check
+against SEQADV (§2.5c) & not a pipeline bug but a template-provenance
+caveat: p53-interface inference is not wild-type & \textbf{declared} ---
+§2.5c, §5; F47R absent from 4XR8 (alternative template, which however
+retains the 4C/4S set) \\
+\end{tabular}
+\end{table}
+
+
 
 \subsection{2. Methods}\label{methods}
 
@@ -503,7 +505,7 @@ same-seed comparison under a documented pre-analysis decision
   in the main screen, so the two are directly comparable.
 \end{itemize}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{3.24cm}p{3.24cm}p{3.24cm}p{3.24cm}p{3.24cm}@{}}
@@ -902,7 +904,7 @@ alpha-7 members (18, 39, 45, 59, 68) sit in cluster 1, so cluster 2
 alone covers alpha-9/\allowbreak 6/\allowbreak 5/\allowbreak 11. Cluster 3 mixes Alpha-10/\allowbreak 8/\allowbreak 1; cluster 9 is
 mostly Beta-2 (HPV24 is officially Beta-1).
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{2.86cm}p{3.81cm}p{2.86cm}p{2.86cm}p{3.81cm}@{}}
@@ -983,7 +985,7 @@ sequences. We draw no conclusion about which clusters \emph{should} be
 separable; the point is that the ungrouped number cannot bear that
 interpretation.
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{1.87cm}p{2.49cm}p{2.49cm}p{1.87cm}p{2.49cm}p{2.49cm}p{2.49cm}@{}}
@@ -1131,7 +1133,7 @@ retracted}\label{b-a-fourth-defect-the-ligand-itself-was-mis-parameterised-and-t
   production, the only difference being pH-7.4 protonation:
 \end{itemize}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{4.05cm}p{4.05cm}p{4.05cm}p{4.05cm}@{}}
@@ -1290,7 +1292,7 @@ defined functional sites onto every type by fingerprint anchoring
   least one two-site sequence and no type loses its consensus.
 \end{itemize}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{1.39cm}p{1.85cm}p{1.85cm}p{1.85cm}p{1.85cm}p{1.85cm}p{1.85cm}p{1.85cm}p{1.85cm}@{}}
@@ -1442,7 +1444,7 @@ controls (Part B --- batch
   offline rescue below).
 \end{itemize}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{1.87cm}p{1.87cm}p{2.49cm}p{2.49cm}p{1.87cm}p{1.87cm}p{1.87cm}p{1.87cm}@{}}
@@ -1514,7 +1516,7 @@ DMSO-like & UNSTABLE \\
   full-trajectory estimate.
 \end{itemize}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{3.04cm}p{4.05cm}p{3.04cm}p{3.04cm}p{3.04cm}@{}}
@@ -2240,7 +2242,7 @@ analysis (full twelve-feature table;
 \texttt{\seqsplit{results/08\_feature\_kruskal.csv}},
 \texttt{\seqsplit{results/08\_feature\_kruskal\_typelevel.csv}}).}
 
-\begin{table}[h!]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{1.80cm}p{2.40cm}p{2.40cm}p{2.40cm}p{2.40cm}p{2.40cm}p{2.40cm}@{}}

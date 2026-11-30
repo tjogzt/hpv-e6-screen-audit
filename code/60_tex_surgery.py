@@ -22,31 +22,33 @@ def rep(old, new, tag, count=1):
         return
     tex = tex.replace(old, new)
 
-TITLE = ("\\title{Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: negative "
-         "verdict, lineage confound}\n"
-         "\\author{Qian Sun\\textsuperscript{1,2}, Qingqing Mo\\textsuperscript{1,2}, Pingbo "
+TITLE = ("\\begin{center}\n"
+         "{\\LARGE\\bfseries Auditing a virtual screen of the HPV16 E6 zinc-finger pocket: "
+         "negative verdict, lineage confound\\par}\n"
+         "\\vspace{8pt}\n"
+         "{\\large Qian Sun\\textsuperscript{1,2}, Qingqing Mo\\textsuperscript{1,2}, Pingbo "
          "Chen\\textsuperscript{1,2}, Cheng Xu\\textsuperscript{1,2}, Ya "
          "Wang\\textsuperscript{1,2}, Ting Hu\\textsuperscript{1,2}, Tao "
-         "Zhu\\textsuperscript{1,2,*}\\\\\n"
-         "\\textsuperscript{1}Department of Obstetrics and Gynecology, National Clinical "
-         "Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji Medical "
-         "College, Huazhong University of Science and Technology, Wuhan, China\\\\\n"
+         "Zhu\\textsuperscript{1,2,*}\\par}\n"
+         "\\vspace{6pt}\n"
+         "{\\small \\textsuperscript{1}Department of Obstetrics and Gynecology, National "
+         "Clinical Research Center for Obstetrics and Gynecology, Tongji Hospital, Tongji "
+         "Medical College, Huazhong University of Science and Technology, Wuhan, China\\par\n"
          "\\textsuperscript{2}Key Laboratory of Cancer Invasion and Metastasis (Ministry of "
          "Education), Hubei Key Laboratory of Tumor Invasion and Metastasis, Tongji Hospital, "
          "Tongji Medical College, Huazhong University of Science and Technology, Wuhan, "
-         "China\\\\\n"
-         "* Corresponding author: Tao Zhu (zhutao@tjh.tjmu.edu.cn); ORCID "
-         "0009-0001-0779-2245. First author: Qian Sun (ORCID 0000-0002-9313-8986).}\n"
-         "\\date{}\n\n"
-         "\\begin{document}\n\n"
-         "\\maketitle\n\n")
+         "China\\par}\n"
+         "\\vspace{4pt}\n"
+         "{\\small *Corresponding author: Tao Zhu (zhutao@tjh.tjmu.edu.cn); ORCID "
+         "0009-0001-0779-2245. First author: Qian Sun (ORCID 0000-0002-9313-8986).\\par}\n"
+         "\\end{center}\n\n")
 
 m = re.search(r"\\author\{\}\n\\date\{\}\n\n\\begin\{document\}\n\n.*?0000-0002-9313-8986\)\.\n\n",
               tex, re.S)
 if not m:
     fails.append("[title] region not found")
 else:
-    tex = tex[:m.start()] + TITLE + tex[m.end():]
+    tex = tex[:m.start()] + "\\begin{document}\n\n" + TITLE + tex[m.end():]
 
 # abstract environment
 rep("\\subsection{Abstract}\\label{abstract}", "\\begin{abstract}", "abs-open")
@@ -120,6 +122,9 @@ def convert_longtables(tx):
             return blk  # leave untouched
         total_cm = 16.2
         widths = [f * total_cm for f in fracs]
+        # ledger table: content-weighted widths (Defect/Detected-by/Consequence need room)
+        if "Detected by" in blk and "Defect" in blk:
+            widths = [0.8, 5.0, 3.0, 4.4, 3.0]
         colspec = "@{}" + "".join(f"p{{{w:.2f}cm}}" for w in widths) + "@{}"
         # drop longtable scaffolding
         blk = re.sub(r"\\begin\{longtable\}\[\]\{@\{\}.*?@\{\}\}\n", "", blk, count=1, flags=re.S)
@@ -131,7 +136,7 @@ def convert_longtables(tx):
         # strip minipage cell wrappers
         blk = re.sub(r"\\begin\{minipage\}\[b\]\{\\linewidth\}(\\raggedright|\\raggedleft)\n?", "", blk)
         blk = blk.replace("\\end{minipage}", "")
-        return ("\\begin{table}[h!]\n\\centering\n\\small\n\\begin{tabular}{" + colspec + "}\n"
+        return ("\\begin{table}[H]\n\\centering\n\\small\n\\begin{tabular}{" + colspec + "}\n"
                 + blk.strip() + "\n\\end{tabular}\n\\end{table}\n\n")
     return re.sub(r"\\begin\{longtable\}.*?\\end\{longtable\}", conv, tx, flags=re.S)
 

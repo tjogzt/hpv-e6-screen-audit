@@ -4,18 +4,6 @@ Qian Sun^1,2^, Qingqing Mo^1,2^, Pingbo Chen^1,2^, Cheng Xu^1,2^, Ya Wang^1,2^, 
 
 \* Corresponding author: Tao Zhu (zhutao@tjh.tjmu.edu.cn); ORCID 0009-0001-0779-2245. First author: Qian Sun (ORCID 0000-0002-9313-8986).
 
-**Table 1 — Defect ledger.** Every defect found in the archived pipeline is listed, including those not yet fixed; the audit chain that produced this table is described in §2 and §3.
-
-| # | Defect | Detected by | Consequence | Status |
-|---|---|---|---|---|
-| 1 | MD started from the docking **input**, not a Vina pose (centroid offset 63.3–77.6 Å) | start-pose audit (§2.6) | all archived energies invalid | **fixed** — Vina poses used |
-| 2 | Poses carried no hydrogens → GAFF2 typed aromatic C as `c1`/`c2` | valence check + seeded A/B (§3.6b) | ΔH_PB −14.58 ± 0.63 for CHEMBL46917 **retracted** | **fixed** — `obabel -p 7.4`; 14/14 ligands verified neutral |
-| 3 | 3/14 best-scoring poses never entered the receptor (9.16–10.05 Å) | engagement audit (§2.6) | those runs could not test binding | **fixed** — uniform ≤3.6 Å rule, MODEL 2 substituted |
-| 4 | Dual-Zn gate cut-off written in Å, applied to nm distances (28 Å not 2.8 Å) | post-hoc unit check (§2.5, §3.7) | gate inert; first-batch Zn pass rates withdrawn | **fixed** — cut-off now 0.28 nm; batch 2 re-run complete (48/48 runs) |
-| 5 | Non-bonded Li/Merz Zn²⁺ + neutral CYS (ZAFF not recoverable) | Zn–4S diagnostic (§3.7) | zinc-finger not coordinated: 0.997 nm vs 0.226–0.236 nm | **fixed** — bonded ZAFF + CYM adopted after same-seed A/B/C test (§2.5b): 0.2388 nm |
-| 6 | Positive (E6AP LxxLL) and negative (DMSO) controls not run under the current protocol | §2.8, §3.8 | verdicts uncalibrated | **resolved** — both ran in batch 2 and separate cleanly (DMSO ≤0.005, LxxLL ≥0.215 retained fraction; LxxLL ΔH_PB −115.38 ± 0.53 kcal/mol); the controls also exposed a mis-calibration of the pre-specified 500-frame gate (§3.8) |
-| 7 | Template carries engineered mutations (F47R + C80S/C97S/C111S/C140S); 3 lie in the p53 interface | coordinate check against SEQADV (§2.5c) | not a pipeline bug but a template-provenance caveat: p53-interface inference is not wild-type | **declared** — §2.5c, §5; F47R absent from 4XR8 (alternative template, which however retains the 4C/4S set) |
-
 ---
 
 ## Abstract
@@ -38,6 +26,19 @@ Structure-based screening against E6 has, in practice, used a single HPV16 struc
 - **(B2) The screen itself.** Does a single-structure screen of a small candidate set, run with pre-specified structural-validity gates and both controls, produce a reportable verdict either way?
 
 We ran both, plus the lineage analysis that motivates (B1). **The single main contribution of this paper is the audited negative screen of Part B**: an audit chain that caught six pipeline defects, none of which the archived pipeline could have detected itself (Table 1: MD launched from the docking input rather than a pose; start poses never entering the receptor; ligands parameterised without hydrogens, producing a retracted ΔH_PB; a zinc-coordination gate inert through a unit error; a non-bonded zinc model that destroyed the zinc-finger fold; and a first batch run without controls), a negative-control/positive-control pair that recalibrated an over-strict acceptance gate, and a fully negative outcome reported with its exceptions rather than buried. Part A — that physicochemical descriptors of E6 encode lineage identity and that risk labels are untestable at this level — is a secondary, independent cautionary finding that motivates the validity premise; we do not claim that binding is lineage-stratified.
+
+**Table 1 — Defect ledger.** Every defect found in the archived pipeline is listed, including those not yet fixed; the audit chain that produced this table is described in §2 and §3.
+
+| # | Defect | Detected by | Consequence | Status |
+|---|---|---|---|---|
+| 1 | MD started from the docking **input**, not a Vina pose (centroid offset 63.3–77.6 Å) | start-pose audit (§2.6) | all archived energies invalid | **fixed** — Vina poses used |
+| 2 | Poses carried no hydrogens → GAFF2 typed aromatic C as `c1`/`c2` | valence check + seeded A/B (§3.6b) | ΔH_PB −14.58 ± 0.63 for CHEMBL46917 **retracted** | **fixed** — `obabel -p 7.4`; 14/14 ligands verified neutral |
+| 3 | 3/14 best-scoring poses never entered the receptor (9.16–10.05 Å) | engagement audit (§2.6) | those runs could not test binding | **fixed** — uniform ≤3.6 Å rule, MODEL 2 substituted |
+| 4 | Dual-Zn gate cut-off written in Å, applied to nm distances (28 Å not 2.8 Å) | post-hoc unit check (§2.5, §3.7) | gate inert; first-batch Zn pass rates withdrawn | **fixed** — cut-off now 0.28 nm; batch 2 re-run complete (48/48 runs) |
+| 5 | Non-bonded Li/Merz Zn²⁺ + neutral CYS (ZAFF not recoverable) | Zn–4S diagnostic (§3.7) | zinc-finger not coordinated: 0.997 nm vs 0.226–0.236 nm | **fixed** — bonded ZAFF + CYM adopted after same-seed A/B/C test (§2.5b): 0.2388 nm |
+| 6 | Positive (E6AP LxxLL) and negative (DMSO) controls not run under the current protocol | §2.8, §3.8 | verdicts uncalibrated | **resolved** — both ran in batch 2 and separate cleanly (DMSO ≤0.005, LxxLL ≥0.215 retained fraction; LxxLL ΔH_PB −115.38 ± 0.53 kcal/mol); the controls also exposed a mis-calibration of the pre-specified 500-frame gate (§3.8) |
+| 7 | Template carries engineered mutations (F47R + C80S/C97S/C111S/C140S); 3 lie in the p53 interface | coordinate check against SEQADV (§2.5c) | not a pipeline bug but a template-provenance caveat: p53-interface inference is not wild-type | **declared** — §2.5c, §5; F47R absent from 4XR8 (alternative template, which however retains the 4C/4S set) |
+
 
 ## 2. Methods
 
