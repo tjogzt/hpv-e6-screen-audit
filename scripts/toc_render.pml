@@ -44,7 +44,7 @@ set sphere_scale, 0.28, lig
 orient pep or lig or zn2
 turn y, 45
 turn z, 40
-zoom pep or lig or zn2, -4
+zoom pep or lig or zn2, -8
 set ray_trace_mode, 1
 set antialias, 2
 ray 2400, 880
