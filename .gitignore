@@ -5,3 +5,7 @@ latex/main_raw.tex
 latex/supplementary_raw.tex
 manuscript_latex.md
 latex/si_source.md
+manuscript/
+latex/*.tex
+latex/*.pdf
+!latex/figures/
