@@ -62,12 +62,19 @@ for res, _, d, side, px in hbs:
     x1 = cx - 0.6 if cx > px else cx + 0.6
     y1 = cy - 0.26 if side < 0 else cy + 0.26
     ax.plot([x1, x2], [y1, y2], lw=1.4, ls=(0, (4, 2)), color=GREEN, zorder=0)
-    ax.text((x1 + x2) / 2 + 0.1, (y1 + y2) / 2, f"{d:.2f}", fontsize=11, color=GREEN,
-            ha="left", va="center", bbox=dict(fc="white", ec="none", pad=0.4))
+    # distance label placed 40% along the line from the chip, offset perpendicular
+    lx = x1 + 0.4 * (x2 - x1)
+    ly = y1 + 0.4 * (y2 - y1)
+    dx, dy = x2 - x1, y2 - y1
+    n = (dx ** 2 + dy ** 2) ** 0.5
+    off = 0.14 if side < 0 else -0.14
+    lx, ly = lx - dy / n * off, ly + dx / n * off
+    ax.text(lx, ly, f"{d:.2f}", fontsize=11, color=GREEN,
+            ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.4))
 
 # --- hydrophobic: red spoked arcs on E6 residue chips (top 6 by distance) ---
-hyds = [("Tyr70", 8.85, 5.75), ("Leu50", 8.1, 5.55), ("Leu67", 9.0, 2.35),
-        ("Leu100", 8.35, 1.5), ("Val31", 1.25, 5.4), ("Val53", 1.15, 1.85)]
+hyds = [("Tyr70", 8.85, 5.75), ("Leu50", 8.1, 5.55), ("Leu67", 9.05, 2.4),
+        ("Leu100", 8.75, 1.35), ("Val31", 1.25, 5.4), ("Val53", 1.15, 1.85)]
 for res, cx, cy in hyds:
     chip = FancyBboxPatch((cx - 0.6, cy - 0.26), 1.2, 0.52,
                           boxstyle="round,pad=0.03,rounding_size=0.1", fc="0.94", ec="0.6", lw=1.2)
@@ -84,15 +91,15 @@ for res, cx, cy in hyds:
         ax.plot([cx + 0.4 * np.cos(ang), cx + 0.56 * np.cos(ang)],
                 [cy + 0.4 * np.sin(ang), cy + 0.56 * np.sin(ang)], lw=1.0, color=RED)
 
-# --- dual-zinc coordination motifs at the bottom ---
+# --- dual-zinc coordination motifs at the bottom (kept inside the panel) ---
 for zx, cys in [(2.4, ["Cys103", "Cys106", "Cys136", "Cys139"]),
-                (7.6, ["Cys30", "Cys33", "Cys63", "Cys66"])]:
-    ax.add_patch(Circle((zx, 0.72), 0.14, fc=ZINC, ec="0.4", lw=1))
-    ax.text(zx + 0.2, 0.72, "Zn$^{2+}$", va="center", fontsize=12.5, color=DARK)
+                (7.05, ["Cys30", "Cys33", "Cys63", "Cys66"])]:
+    ax.add_patch(Circle((zx, 1.05), 0.14, fc=ZINC, ec="0.4", lw=1))
+    ax.text(zx + 0.2, 1.05, "Zn$^{2+}$", va="center", fontsize=12.5, color=DARK)
     for i, c in enumerate(cys):
-        ang = np.radians(-65 + i * 38)
-        lx, ly = zx + 1.25 * np.cos(ang), 0.72 + 1.0 * np.sin(ang)
-        ax.plot([zx + 0.14 * np.cos(ang), lx], [0.72 + 0.14 * np.sin(ang), ly],
+        ang = np.radians(-55 + i * 32)
+        lx, ly = zx + 1.25 * np.cos(ang), 1.05 + 0.72 * np.sin(ang)
+        ax.plot([zx + 0.14 * np.cos(ang), lx], [1.05 + 0.14 * np.sin(ang), ly],
                 lw=1.2, ls=(0, (3, 2)), color="0.35")
         ax.text(lx, ly, c, fontsize=11.5, ha="center", va="center", color=DARK,
                 bbox=dict(fc="white", ec="none", pad=0.4))

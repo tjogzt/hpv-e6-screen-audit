@@ -12,12 +12,16 @@ font = lambda size, bold=False: ImageFont.truetype(
     "/System/Library/Fonts/Supplemental/Arial.ttf", size)
 
 # --- top banner: LEFT = 3D protein render, RIGHT = 2D interaction diagram ---
-render = Image.open("/tmp/toc_pymol.png").convert("RGB")
-bbox = render.getbbox()
-render = render.crop(bbox)
-rw, rh = render.size
+import numpy as _np
 
-diagram = Image.open("/tmp/interaction.png").convert("RGB")
+def crop_white(img):
+    a = _np.array(img)
+    nz = _np.where((a < 245).any(axis=2))
+    y0, y1, x0, x1 = nz[0].min(), nz[0].max(), nz[1].min(), nz[1].max()
+    return img.crop((x0, y0, x1 + 1, y1 + 1))
+
+render = crop_white(Image.open("/tmp/toc_pymol.png").convert("RGB"))
+diagram = crop_white(Image.open("/tmp/interaction.png").convert("RGB"))
 
 TOP_Y0, TOP_Y1 = 4, 372
 MID_X = W // 2 + 6  # divider between left and right halves
@@ -29,9 +33,9 @@ def fit(img, box_w, box_h):
     return img.resize((int(iw * s), int(ih * s)), Image.LANCZOS)
 
 left_box_w, left_box_h = MID_X - 10, TOP_Y1 - TOP_Y0 - 8
-render = fit(render, left_box_w, left_box_h)
+render = fit(render, int(left_box_w * 0.94), int(left_box_h * 0.94))
 right_box_w = W - MID_X - 10
-diagram = fit(diagram, right_box_w, left_box_h)
+diagram = fit(diagram, int(right_box_w * 0.94), int(left_box_h * 0.94))
 
 canvas = Image.new("RGB", (W, H), WHITE)
 canvas.paste(render, (4 + (left_box_w - render.size[0]) // 2,
