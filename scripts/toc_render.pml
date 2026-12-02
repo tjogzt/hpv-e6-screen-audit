@@ -6,7 +6,6 @@ load templates/rec_clean.pdb, rec
 load templates/zn1.pdb, zn1
 load templates/zn2.pdb, zn2
 load templates/peptide_LxxLL.pdb, pep
-load docking/4XR8_poses/CHEMBL848.pdb, lig
 
 hide everything
 bg_color white
@@ -33,16 +32,9 @@ set sphere_transparency, 0.0, zn1 or zn2
 show cartoon, pep
 color 0x2E9E5B, pep
 
-# docked ligand pose: purple ball-and-stick
-show sticks, lig
-show spheres, lig
-color 0x6A2E9E, lig
-set stick_radius, 0.14, lig
-set sphere_scale, 0.28, lig
-
 # frame: long axis horizontal (pure orient view), pocket close-up
-orient pep or lig or zn2
-zoom pep or lig or zn2, -18
+orient pep or zn2
+zoom pep or zn2, -18
 set ray_trace_mode, 1
 set antialias, 2
 ray 2400, 880

@@ -72,7 +72,7 @@ ry = cy0 + 26
 for txt, col, size in [
     ("14 candidates x 3 replicas", WHITE, 19),
     ("LxxLL retained, DMSO not", WHITE, 19),
-    ("static pose \u2260 stable binding", "#9FA8DA", 17),
+    ("E6AP pocket \u00b7 dual-zinc scaffold", "#9FA8DA", 17),
 ]:
     d.text((rx, ry), txt, fill=col, font=font(size))
     ry += 44
