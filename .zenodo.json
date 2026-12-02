@@ -60,5 +60,5 @@
   "upload_type": "software",
   "language": "eng",
   "access_right": "open",
-  "notes": "Code (code/, docking/) is MIT-licensed; data, results, manuscript and templates are CC BY 4.0. Synchronized with the GitHub release v1.1.0 (tjogzt/hpv-e6-screen-audit). Funding: National Natural Science Foundation of China (82403759, 82403616, 82403469)."
+  "notes": "Code (code/, docking/) is MIT-licensed; data, results, manuscript and templates are CC BY 4.0. Synchronized with the GitHub release v1.1.1 (tjogzt/hpv-e6-screen-audit). Funding: National Natural Science Foundation of China (82403759, 82403616, 82403469)."
 }

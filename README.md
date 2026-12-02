@@ -63,7 +63,7 @@ system can be rebuilt from `templates/` with the archived tleap input.
 Sun Q, Mo Q, Chen P, Xu C, Wang Y, Hu T, Zhu T. Auditing a single-structure
 virtual screen of the HPV16 E6 zinc-finger pocket: a negative verdict,
 control-calibrated reporting, and the lineage confound in E6 sequence
-analysis (audit archive, v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.24013576
+analysis (audit archive, v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.24013575
 
 Mirrored on GitHub: https://github.com/tjogzt/hpv-e6-screen-audit
 
