@@ -11,23 +11,37 @@ font = lambda size, bold=False: ImageFont.truetype(
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else
     "/System/Library/Fonts/Supplemental/Arial.ttf", size)
 
-# --- top: full-width 3D banner (crop white margins, center, fit) ---
+# --- top banner: LEFT = 3D protein render, RIGHT = 2D interaction diagram ---
 render = Image.open("/tmp/toc_pymol.png").convert("RGB")
 bbox = render.getbbox()
 render = render.crop(bbox)
 rw, rh = render.size
 
+diagram = Image.open("/tmp/interaction.png").convert("RGB")
+
 TOP_Y0, TOP_Y1 = 4, 372
-area_w, area_h = W - 8, TOP_Y1 - TOP_Y0 - 8
-scale = min(area_w / rw, area_h / rh)
-render = render.resize((int(rw * scale), int(rh * scale)), Image.LANCZOS)
+MID_X = W // 2 + 6  # divider between left and right halves
+area_w, area_h = (MID_X - 8) // 2, TOP_Y1 - TOP_Y0 - 8
+
+def fit(img, box_w, box_h):
+    iw, ih = img.size
+    s = min(box_w / iw, box_h / ih)
+    return img.resize((int(iw * s), int(ih * s)), Image.LANCZOS)
+
+left_box_w, left_box_h = MID_X - 10, TOP_Y1 - TOP_Y0 - 8
+render = fit(render, left_box_w, left_box_h)
+right_box_w = W - MID_X - 10
+diagram = fit(diagram, right_box_w, left_box_h)
 
 canvas = Image.new("RGB", (W, H), WHITE)
-canvas.paste(render, ((W - render.size[0]) // 2,
-                      TOP_Y0 + (area_h - render.size[1]) // 2))
+canvas.paste(render, (4 + (left_box_w - render.size[0]) // 2,
+                      TOP_Y0 + (left_box_h - render.size[1]) // 2))
+canvas.paste(diagram, (MID_X + 4 + (right_box_w - diagram.size[0]) // 2,
+                       TOP_Y0 + (left_box_h - diagram.size[1]) // 2))
 d = ImageDraw.Draw(canvas)
 
-# divider under banner
+# divider between the two halves and under banner
+d.line([MID_X, TOP_Y0 + 6, MID_X, TOP_Y1 - 6], fill="#d8d8d8", width=2)
 d.line([0, TOP_Y1 + 1, W - 1, TOP_Y1 + 1], fill="#c8c8c8", width=2)
 
 # --- bottom: full-width verdict card, 3 horizontal blocks ---
