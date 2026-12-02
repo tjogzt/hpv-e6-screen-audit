@@ -25,17 +25,19 @@ set transparency, 0.52, rec
 # zinc ions: yellow spheres
 show spheres, zn1 or zn2
 color 0xFFD600, zn1 or zn2
-set sphere_scale, 0.38, zn1 or zn2
+set sphere_scale, 0.55, zn1 or zn2
 set sphere_transparency, 0.0, zn1 or zn2
 
 # LxxLL peptide: green cartoon (positive control)
 show cartoon, pep
 color 0x2E9E5B, pep
+set cartoon_rect_width, 0.4, pep
+set cartoon_rect_length, 1.4, pep
 
-# frame: pocket close-up, peptide long axis near-horizontal (turn z 30)
+# frame: whole protein visible with margins (buffer 18), peptide long axis near-horizontal
 orient pep or zn2
 turn z, 30
-zoom pep or zn2, 0
+zoom pep or zn2, 18
 set ray_trace_mode, 1
 set antialias, 2
 ray 2400, 880
