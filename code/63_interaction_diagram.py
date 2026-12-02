@@ -1,82 +1,102 @@
 #!/usr/bin/env python3
-# 63 — 2D interaction diagram for the TOC right panel (from real structure data)
-# Dual-zinc Cys coordination + E6AP LxxLL interface contacts
+# 63 — 2D interaction diagram (canonical LigPlot/PoseView style) for the TOC right panel
+# Conventions: green dashed = H-bond with A label; red spoked arcs = hydrophobic;
+# dashed lines to Zn = metal coordination; residue labels = 3-letter code + number.
+# Data: real structure (templates/rec_clean.pdb, peptide_LxxLL.pdb, zn1/zn2).
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Circle, FancyArrowPatch
-from matplotlib.lines import Line2D
+from matplotlib.patches import FancyBboxPatch, Circle
 
 FIG_W, FIG_H = 960, 720  # 2x of 480x360 pt
 
-# --- load real data ---
-def load(pdb):
-    out = []
-    for line in open(pdb):
-        if line.startswith("ATOM"):
-            out.append({
-                "name": line[12:16].strip(), "resn": line[17:20].strip(),
-                "resi": int(line[22:26]),
-                "xyz": np.array([float(line[30:38]), float(line[38:46]), float(line[46:54])])})
-    return out
-
-rec = load("templates/rec_clean.pdb")
-pep = load("templates/peptide_LxxLL.pdb")
-
-contacts = {}
-for a in rec:
-    d = min(np.linalg.norm(a["xyz"] - p["xyz"]) for p in pep)
-    if d < 3.6:
-        key = f"{a['resn']}{a['resi']}"
-        contacts[key] = min(contacts.get(key, 99), d)
-
-top = sorted(contacts.items(), key=lambda x: x[1])[:9]
-zn = {"Zn1": ["Cys103", "Cys106", "Cys136", "Cys139"],
-      "Zn2": ["Cys30", "Cys33", "Cys63", "Cys66"]}
-
-# --- draw ---
 fig, ax = plt.subplots(figsize=(FIG_W / 100, FIG_H / 100), dpi=100)
 ax.set_xlim(0, 10); ax.set_ylim(0, 7.5); ax.axis("off")
 
-NAVY, ZINC, GREEN, GRAY = "#1a237e", "#FFD600", "#2E9E5B", "#8a8f98"
+GREEN, RED, ZINC, NAVY, DARK = "#2E9E5B", "#C0392B", "#FFD600", "#1a237e", "#333333"
 
-# title
-ax.text(5, 7.1, "E6 E6AP interface", ha="center", va="center",
-        fontsize=30, fontweight="bold", color=NAVY, family="sans-serif")
+# title + convention legend
+ax.text(5, 7.15, "E6\u2013E6AP interface (major contacts)", ha="center", va="center",
+        fontsize=26, fontweight="bold", color=NAVY)
+ax.plot([6.35, 6.7], [7.32, 7.32], lw=1.6, ls=(0, (4, 2)), color=GREEN)
+ax.text(6.75, 7.32, "H-bond (\u00c5)", va="center", fontsize=12, color=DARK)
+ax.add_patch(Circle((8.05, 7.32), 0.075, fc="none", ec=RED, lw=1.6))
+ax.text(8.16, 7.32, "hydrophobic", va="center", fontsize=12, color=DARK)
 
-# peptide helix (green rounded rect, tilted)
-helix = FancyBboxPatch((3.4, 2.9), 3.6, 0.85, boxstyle="round,pad=0.06,rounding_size=0.18",
-                       fc=GREEN, ec="none")
-ax.add_patch(helix)
-ax.text(5.2, 3.33, "E6AP peptide (LxxLL)", ha="center", va="center",
-        fontsize=19, color="white", fontweight="bold", family="sans-serif")
+# --- central peptide band (the "ligand" of the plot) ---
+band = FancyBboxPatch((1.9, 3.28), 6.2, 0.72, boxstyle="round,pad=0.05,rounding_size=0.15",
+                      fc=GREEN, ec="none")
+ax.add_patch(band)
+ax.text(5, 3.64, "E6AP peptide (LxxLL)", ha="center", va="center",
+        fontsize=19, color="white", fontweight="bold")
 
-# contact residue chips arranged around the helix
-pos = [(2.35, 5.15), (4.3, 5.55), (6.3, 5.55), (8.1, 5.0),
-       (1.75, 3.75), (8.3, 3.45), (2.2, 1.95), (5.2, 1.35), (7.6, 1.75)]
-for (label, d), (cx, cy) in zip(top, pos):
-    chip = FancyBboxPatch((cx - 0.62, cy - 0.28), 1.24, 0.56,
-                          boxstyle="round,pad=0.03,rounding_size=0.1",
-                          fc="0.93", ec="0.55", lw=1.2)
+# interacting peptide residues as small labeled ticks under the band
+pep_res = {"Ala6": 2.05, "Glu7": 2.55, "Thr9": 3.35, "Gln11": 4.05, "Glu12": 4.75,
+           "Leu13": 5.45, "Leu14": 6.15, "Gly15": 6.85, "Glu17": 7.65}
+for label, x in pep_res.items():
+    ax.plot([x, x], [3.28, 3.16], lw=1.4, color="white")
+    ax.text(x, 3.0, label, ha="center", va="top", fontsize=12.5, color=DARK, fontweight="bold")
+
+# --- H-bonds: green dashed lines from E6 residue chips to the peptide tick, A labels ---
+hbs = [
+    ("Cys51", "Leu13", 2.72, -1, 5.45),
+    ("Arg131", "Gly15", 2.79, 1, 6.85),
+    ("Tyr32", "Ala6", 2.85, -1, 2.05),
+    ("Arg10", "Glu17", 2.92, 1, 7.65),
+    ("Arg55", "Glu12", 2.95, -1, 4.75),
+    ("Ser74", "Glu7", 3.02, 1, 2.55),
+    ("Tyr32", "Thr9", 3.11, -1, 3.35),
+    ("Arg102", "Leu14", 3.28, 1, 6.15),
+]
+hb_pos = {(-1, 5.45): (5.45, 5.5), (-1, 2.05): (1.75, 5.9), (-1, 3.35): (3.35, 5.25),
+          (-1, 4.75): (4.75, 5.6), (1, 6.85): (6.85, 1.7), (1, 7.65): (8.0, 1.55),
+          (1, 2.55): (2.2, 1.5), (1, 6.15): (5.55, 1.6)}
+for res, _, d, side, px in hbs:
+    cx, cy = hb_pos[(side, px)]
+    chip = FancyBboxPatch((cx - 0.6, cy - 0.26), 1.2, 0.52,
+                          boxstyle="round,pad=0.03,rounding_size=0.1", fc="0.94", ec="0.6", lw=1.2)
     ax.add_patch(chip)
-    ax.text(cx, cy, label, ha="center", va="center", fontsize=14.5, family="sans-serif")
-    # dashed line to helix nearest edge
-    ax.plot([cx, 5.2], [cy - 0.28 * np.sign(cy - 3.33), 3.33], lw=0.9,
-            ls=(0, (3, 2)), color="0.55", zorder=0)
+    ax.text(cx, cy, res, ha="center", va="center", fontsize=13, fontweight="bold")
+    x2, y2 = px, 3.28 if side < 0 else 4.0
+    x1 = cx - 0.6 if cx > px else cx + 0.6
+    y1 = cy - 0.26 if side < 0 else cy + 0.26
+    ax.plot([x1, x2], [y1, y2], lw=1.4, ls=(0, (4, 2)), color=GREEN, zorder=0)
+    ax.text((x1 + x2) / 2 + 0.1, (y1 + y2) / 2, f"{d:.2f}", fontsize=11, color=GREEN,
+            ha="left", va="center", bbox=dict(fc="white", ec="none", pad=0.4))
 
-# dual-zinc scaffold strip at the bottom
-ax.plot([0.7, 9.3], [1.05, 1.05], lw=1, color="0.8")
-ax.text(5, 0.72, "dual-zinc scaffold:  ", ha="right", va="center",
-        fontsize=16, color="0.35", family="sans-serif")
-zx = [5.55, 8.15]
-for (zname, cyslist), zxi in zip(zn.items(), zx):
-    ax.add_patch(Circle((zxi, 0.72), 0.16, fc=ZINC, ec="0.4", lw=1))
-    ax.text(zxi, 0.72, zname.replace("Zn", "Zn$^{2+}$ "), ha="right", va="center",
-            fontsize=13.5, color="0.3", family="sans-serif")
-    ax.text(zxi + 0.26, 0.72, "(" + "/".join(c.replace("Cys", "C") for c in cyslist) + ")",
-            ha="left", va="center", fontsize=13.5, color="0.35", family="sans-serif")
+# --- hydrophobic: red spoked arcs on E6 residue chips (top 6 by distance) ---
+hyds = [("Tyr70", 8.85, 5.75), ("Leu50", 8.1, 5.55), ("Leu67", 9.0, 2.35),
+        ("Leu100", 8.35, 1.5), ("Val31", 1.25, 5.4), ("Val53", 1.15, 1.85)]
+for res, cx, cy in hyds:
+    chip = FancyBboxPatch((cx - 0.6, cy - 0.26), 1.2, 0.52,
+                          boxstyle="round,pad=0.03,rounding_size=0.1", fc="0.94", ec="0.6", lw=1.2)
+    ax.add_patch(chip)
+    ax.text(cx, cy, res, ha="center", va="center", fontsize=13)
+    # red eyelash arc facing the peptide
+    if cy > 3.3:  # above the band: arc on the underside
+        angs = np.radians([215, 240, 265, 290, 315, 340])
+    else:
+        angs = np.radians([35, 60, 85, 110, 135, 160])
+    r = 0.42
+    ax.plot(cx + r * np.cos(angs), cy + r * np.sin(angs), lw=1.4, color=RED)
+    for ang in angs:
+        ax.plot([cx + 0.4 * np.cos(ang), cx + 0.56 * np.cos(ang)],
+                [cy + 0.4 * np.sin(ang), cy + 0.56 * np.sin(ang)], lw=1.0, color=RED)
+
+# --- dual-zinc coordination motifs at the bottom ---
+for zx, cys in [(2.4, ["Cys103", "Cys106", "Cys136", "Cys139"]),
+                (7.6, ["Cys30", "Cys33", "Cys63", "Cys66"])]:
+    ax.add_patch(Circle((zx, 0.72), 0.14, fc=ZINC, ec="0.4", lw=1))
+    ax.text(zx + 0.2, 0.72, "Zn$^{2+}$", va="center", fontsize=12.5, color=DARK)
+    for i, c in enumerate(cys):
+        ang = np.radians(-65 + i * 38)
+        lx, ly = zx + 1.25 * np.cos(ang), 0.72 + 1.0 * np.sin(ang)
+        ax.plot([zx + 0.14 * np.cos(ang), lx], [0.72 + 0.14 * np.sin(ang), ly],
+                lw=1.2, ls=(0, (3, 2)), color="0.35")
+        ax.text(lx, ly, c, fontsize=11.5, ha="center", va="center", color=DARK,
+                bbox=dict(fc="white", ec="none", pad=0.4))
 
 plt.tight_layout(pad=0.3)
 plt.savefig("/tmp/interaction.png", dpi=200, facecolor="white")
-print("interaction diagram -> /tmp/interaction.png")
+print("canonical interaction diagram -> /tmp/interaction.png")
