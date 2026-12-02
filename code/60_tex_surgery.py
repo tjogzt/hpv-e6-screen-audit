@@ -43,7 +43,7 @@ TITLE = ("\\begin{center}\n"
          "0009-0001-0779-2245. First author: Qian Sun (ORCID 0000-0002-9313-8986).\\par}\n"
          "\\end{center}\n\n")
 
-m = re.search(r"\\author\{\}\n\\date\{\}\n\n\\begin\{document\}\n\n.*?0000-0002-9313-8986\)\.\n\n",
+m = re.search(r"\\author\{\}\n\\date\{\}\n\n\\begin\{document\}\n(?:\\maketitle\n\n)?.*?0000-0002-9313-8986\)\.\n\n",
               tex, re.S)
 if not m:
     fails.append("[title] region not found")

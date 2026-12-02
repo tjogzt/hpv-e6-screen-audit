@@ -44,7 +44,7 @@ We ran both, plus the lineage analysis that motivates (B1). **The single main co
 
 ### 2.1 Data source and row-level audit
 
-- Input: `results/10_扩展真实HPV_E6数据集.csv` (878 records, 50 assigned types, 12 physicochemical features).
+- Input: `data/partA/10_extended_real_HPV_E6_dataset.csv` (878 records, 50 assigned types, 12 physicochemical features).
 - Per record: organism species from the `OS=` field; HPV type number from the description string and from the accession suffix.
 - Decision rules (recorded per row, nothing deleted): **retain** (human papillomavirus OS, no type disagreement); **exclude** (non-human organism or confirmed type mismatch); **review** (OS missing).
 - Script: `rebuild_20261025/code/02_clean_ml_taxonomy.py`.
@@ -377,7 +377,7 @@ Each item below was learned as a defect or near-miss in this campaign; we offer 
 
 All artefacts listed below are consolidated, with SHA-256 checksums, licensing and provenance documentation, in the public archive `hpv-e6-screen-audit` (GitHub: https://github.com/tjogzt/hpv-e6-screen-audit; archived on Zenodo, DOI 10.5281/zenodo.24013576). Paths below refer to that archive unless prefixed `rebuild_20261025/` (the working layout during revision).
 
-- **Raw dataset:** `results/10_扩展真实HPV_E6数据集.csv` (878 records). Not modified; every exclusion decision is recorded per row in `results/02_ml_taxonomy_audit.csv`.
+- **Raw dataset:** `data/partA/10_extended_real_HPV_E6_dataset.csv` (878 records). Not modified; every exclusion decision is recorded per row in `results/02_ml_taxonomy_audit.csv`.
 - **Part A** (audit, clustering, statistics, figures): `rebuild_20261025/code/02_clean_ml_taxonomy.py`, `04_similarity_cluster_holdout.py`, `08_clade_signature_descriptive.py`, `09_verify_iarc_risk_classification.py`, `10_map_clusters_to_official_taxonomy.py`; outputs `results/02_ml_taxonomy_audit.csv`, `04_type_clusters.csv`, `08_cluster_*.csv`, `08_feature_kruskal.csv`, `09_iarc_risk_verification.csv`, `10_cluster_taxonomy_map.csv`; figures `results/Fig3A_clade_signature_heatmap.pdf`, `Fig3B_cluster_discriminability.pdf`.
 - **Part B, remote pipeline (deployed on the GPU instance):** `code/12_pipeline_v3.py` (per-replica MD + QC + MM-PBSA), `12_pipeline_v3_noH.py` (single-variable A/B control without pH 7.4 protonation), `18_full_screen_scheduler.py` (14 ligands × 3 replicas), `19_deploy_full_screen.py` (deployment), `21_aggregate_screen.py` (aggregation). Supporting: `13_prepare_vina_poses.py` (docking / MODEL selection), `07_prepare_structural_pilot.py`, `11_seed_remote.py`, `15_build_env_remote.py`.
 - **Part B, results:** `results/13_vina_poses.csv` (docking poses), `results/20_start_pose_engagement_audit.csv` (14-row start-pose audit), `results/21_screen_summary.csv` (42-row per-run detail), `results/21_screen_byligand.csv` (14-row ligand verdicts), `results/21_screen_report.md`.
@@ -391,7 +391,7 @@ All artefacts listed below are consolidated, with SHA-256 checksums, licensing a
 
 - **Author contributions (CRediT):** **Qian Sun**: conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing — original draft. **Tao Zhu**: conceptualization, supervision, funding acquisition, project administration, writing — review & editing. **Qingqing Mo, Pingbo Chen, Cheng Xu, Ya Wang, Ting Hu**: investigation, data curation, writing — review & editing.
 - **Competing interests:** The authors declare no competing interests.
-- **Funding:** This work was supported by the National Natural Science Foundation of China (grant 82403759 to Cheng Xu; grant 82403616 to Ya Wang).
+- **Funding:** This work was supported by the National Natural Science Foundation of China (grant 82403759 to Cheng Xu; grant 82403616 to Ya Wang; grant 82403469 to Qian Sun).
 
 ## Supplementary Information
 

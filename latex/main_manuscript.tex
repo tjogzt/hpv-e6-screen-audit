@@ -76,9 +76,12 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
+  pdftitle={Auditing an HPV16 E6 zinc-finger-pocket virtual screen: negative verdict, lineage confound},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
+\title{Auditing an HPV16 E6 zinc-finger-pocket virtual screen: negative
+verdict, lineage confound}
 \begin{document}
 
 \begin{center}
@@ -267,8 +270,8 @@ audit}\label{data-source-and-row-level-audit}
 \begin{itemize}
 \tightlist
 \item
-  Input: \texttt{\seqsplit{results/10\_扩展真实HPV\_E6数据集.csv}} (878 records, 50
-  assigned types, 12 physicochemical features).
+  Input: \texttt{\seqsplit{data/partA/10\_extended\_real\_HPV\_E6\_dataset.csv}}
+  (878 records, 50 assigned types, 12 physicochemical features).
 \item
   Per record: organism species from the \texttt{\seqsplit{OS=}} field; HPV type
   number from the description string and from the accession suffix.
@@ -2076,9 +2079,10 @@ revision).
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Raw dataset:} \texttt{\seqsplit{results/10\_扩展真实HPV\_E6数据集.csv}}
-  (878 records). Not modified; every exclusion decision is recorded per
-  row in \texttt{\seqsplit{results/02\_ml\_taxonomy\_audit.csv}}.
+  \textbf{Raw dataset:}
+  \texttt{\seqsplit{data/partA/10\_extended\_real\_HPV\_E6\_dataset.csv}} (878
+  records). Not modified; every exclusion decision is recorded per row
+  in \texttt{\seqsplit{results/02\_ml\_taxonomy\_audit.csv}}.
 \item
   \textbf{Part A} (audit, clustering, statistics, figures):
   \texttt{\seqsplit{rebuild\_20261025/code/02\_clean\_ml\_taxonomy.py}},
@@ -2227,7 +2231,7 @@ declarations}\label{author-contributions-declarations}
 \item
   \textbf{Funding:} This work was supported by the National Natural
   Science Foundation of China (grant 82403759 to Cheng Xu; grant
-  82403616 to Ya Wang).
+  82403616 to Ya Wang; grant 82403469 to Qian Sun).
 \end{itemize}
 
 \subsection{Supplementary Information}\label{supplementary-information}
