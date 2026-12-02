@@ -16,13 +16,25 @@ ax.set_xlim(0, 10); ax.set_ylim(0, 7.5); ax.axis("off")
 
 GREEN, RED, ZINC, NAVY, DARK = "#2E9E5B", "#C0392B", "#FFD600", "#1a237e", "#333333"
 
-# title + convention legend
-ax.text(5, 7.15, "E6\u2013E6AP interface (major contacts)", ha="center", va="center",
+# title + convention legend below it (widths measured, so the group is truly centered)
+ax.text(5, 7.3, "E6\u2013E6AP interface (major contacts)", ha="center", va="center",
         fontsize=26, fontweight="bold", color=NAVY)
-ax.plot([6.35, 6.7], [7.32, 7.32], lw=1.6, ls=(0, (4, 2)), color=GREEN)
-ax.text(6.75, 7.32, "H-bond (\u00c5)", va="center", fontsize=12, color=DARK)
-ax.add_patch(Circle((8.05, 7.32), 0.075, fc="none", ec=RED, lw=1.6))
-ax.text(8.16, 7.32, "hydrophobic", va="center", fontsize=12, color=DARK)
+rend = fig.canvas.get_renderer()
+t1 = ax.text(0, 0, "H-bond (\u00c5)", fontsize=13.5)
+t2 = ax.text(0, 0, "hydrophobic", fontsize=13.5)
+inv = ax.transData.inverted()
+w1 = inv.transform((t1.get_window_extent(rend).width, 0))[0]
+w2 = inv.transform((t2.get_window_extent(rend).width, 0))[0]
+dash_w, pad, circ_d, gap = 0.38, 0.14, 0.15, 0.3
+total = dash_w + pad + w1 + gap + circ_d + pad + w2
+x0 = 5 - total / 2
+ax.plot([x0, x0 + dash_w], [6.82, 6.82], lw=1.6, ls=(0, (4, 2)), color=GREEN)
+ax.text(x0 + dash_w + pad, 6.82, "H-bond (\u00c5)", va="center", fontsize=13.5, color=DARK)
+ax.add_patch(Circle((x0 + dash_w + pad + w1 + gap + circ_d / 2, 6.82), 0.075,
+                    fc="none", ec=RED, lw=1.6))
+ax.text(x0 + dash_w + pad + w1 + gap + circ_d + pad, 6.82, "hydrophobic",
+        va="center", fontsize=13.5, color=DARK)
+t1.remove(); t2.remove()
 
 # --- central peptide band (the "ligand" of the plot) ---
 band = FancyBboxPatch((1.9, 3.28), 6.2, 0.72, boxstyle="round,pad=0.05,rounding_size=0.15",
