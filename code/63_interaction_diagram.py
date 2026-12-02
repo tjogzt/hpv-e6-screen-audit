@@ -31,14 +31,16 @@ ax.add_patch(band)
 ax.text(5, 3.64, "E6AP peptide (LxxLL)", ha="center", va="center",
         fontsize=19, color="white", fontweight="bold")
 
-# interacting peptide residues as small labeled ticks under the band
+# interacting peptide residues as small labeled ticks under the band (white box so lines break around them)
 pep_res = {"Ala6": 2.05, "Glu7": 2.55, "Thr9": 3.35, "Gln11": 4.05, "Glu12": 4.75,
            "Leu13": 5.45, "Leu14": 6.15, "Gly15": 6.85, "Glu17": 7.65}
 for label, x in pep_res.items():
     ax.plot([x, x], [3.28, 3.16], lw=1.4, color="white")
-    ax.text(x, 3.0, label, ha="center", va="top", fontsize=12.5, color=DARK, fontweight="bold")
+    ax.text(x, 3.0, label, ha="center", va="top", fontsize=12.5, color=DARK, fontweight="bold",
+            bbox=dict(fc="white", ec="none", pad=0.3))
 
 # --- H-bonds: green dashed lines from E6 residue chips to the peptide tick, A labels ---
+# top 6 by distance, from real structure (caption: "major contacts shown")
 hbs = [
     ("Cys51", "Leu13", 2.72, -1, 5.45),
     ("Arg131", "Gly15", 2.79, 1, 6.85),
@@ -46,19 +48,16 @@ hbs = [
     ("Arg10", "Glu17", 2.92, 1, 7.65),
     ("Arg55", "Glu12", 2.95, -1, 4.75),
     ("Ser74", "Glu7", 3.02, 1, 2.55),
-    ("Tyr32", "Thr9", 3.11, -1, 3.35),
-    ("Arg102", "Leu14", 3.28, 1, 6.15),
 ]
-hb_pos = {(-1, 5.45): (5.45, 5.5), (-1, 2.05): (1.75, 5.9), (-1, 3.35): (3.35, 5.25),
-          (-1, 4.75): (4.75, 5.6), (1, 6.85): (6.85, 1.7), (1, 7.65): (8.0, 1.55),
-          (1, 2.55): (2.2, 1.5), (1, 6.15): (5.55, 1.6)}
+hb_pos = {(-1, 5.45): (5.6, 5.6), (-1, 2.05): (2.05, 5.9), (-1, 4.75): (4.1, 5.65),
+          (1, 6.85): (6.6, 1.55), (1, 7.65): (7.9, 2.15), (1, 2.55): (2.2, 1.5)}
 for res, _, d, side, px in hbs:
     cx, cy = hb_pos[(side, px)]
     chip = FancyBboxPatch((cx - 0.6, cy - 0.26), 1.2, 0.52,
                           boxstyle="round,pad=0.03,rounding_size=0.1", fc="0.94", ec="0.6", lw=1.2)
     ax.add_patch(chip)
     ax.text(cx, cy, res, ha="center", va="center", fontsize=13, fontweight="bold")
-    x2, y2 = px, 3.28 if side < 0 else 4.0
+    x2, y2 = px, 3.28
     x1 = cx - 0.6 if cx > px else cx + 0.6
     y1 = cy - 0.26 if side < 0 else cy + 0.26
     ax.plot([x1, x2], [y1, y2], lw=1.4, ls=(0, (4, 2)), color=GREEN, zorder=0)
@@ -73,8 +72,8 @@ for res, _, d, side, px in hbs:
             ha="center", va="center", bbox=dict(fc="white", ec="none", pad=0.4))
 
 # --- hydrophobic: red spoked arcs on E6 residue chips (top 6 by distance) ---
-hyds = [("Tyr70", 8.85, 5.75), ("Leu50", 8.1, 5.55), ("Leu67", 9.05, 2.4),
-        ("Leu100", 8.75, 1.35), ("Val31", 1.25, 5.4), ("Val53", 1.15, 1.85)]
+hyds = [("Tyr70", 9.0, 5.95), ("Leu50", 8.0, 5.35), ("Leu67", 9.2, 2.05),
+        ("Leu100", 8.9, 2.85), ("Val31", 1.25, 5.4), ("Val53", 1.15, 1.85)]
 for res, cx, cy in hyds:
     chip = FancyBboxPatch((cx - 0.6, cy - 0.26), 1.2, 0.52,
                           boxstyle="round,pad=0.03,rounding_size=0.1", fc="0.94", ec="0.6", lw=1.2)
