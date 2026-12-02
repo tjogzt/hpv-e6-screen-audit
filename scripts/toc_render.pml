@@ -32,9 +32,10 @@ set sphere_transparency, 0.0, zn1 or zn2
 show cartoon, pep
 color 0x2E9E5B, pep
 
-# frame: long axis horizontal (pure orient view), pocket close-up
+# frame: pocket close-up, peptide long axis near-horizontal (turn z 30)
 orient pep or zn2
-zoom pep or zn2, -18
+turn z, 30
+zoom pep or zn2, 0
 set ray_trace_mode, 1
 set antialias, 2
 ray 2400, 880
